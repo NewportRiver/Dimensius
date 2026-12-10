@@ -1,4 +1,4 @@
-# DIMENSIUS — Unified Master Game Design & Development Plan v0.6
+# DIMENSIUS — Unified Master Game Design & Development Plan v0.7
 
 Developer: Newport River Company | December 10, 2026
 Current development: Tesana.ai. Prospective engine: Godot 4.x; Unity and Unreal subject to evaluation. Android and PC; original 2D pixel art; persistent open-world socioeconomic civilization MMORPG; mobile-first, modular, simulation-driven.
@@ -317,6 +317,53 @@ Tesana now; Godot candidate; Newport Township; Earth-derived Terra; finite solar
 ## 58. Immediate direction
 Continue basic Tesana framework; do not prematurely implement full multiplayer, politics or finance. Stabilize mechanics; independently verify initial build; establish persistent data structures; evaluate developer controls; preserve material/economic extensibility; research geographic conversion; prototype Newport; evaluate migration only when justified.
 
+# Part XIII — Cross-platform compatibility
+
+## 59. Supported platforms
+Shared simulation architecture with platform-specific presentation and input. Android and iOS: touch, portrait and landscape. Windows, Linux and macOS: keyboard, mouse and controller. Web browser and PWA: gameplay without mandatory installation. Xbox, PlayStation and Nintendo: future candidates subject to certification and platform policies.
+
+## 60. Unified cross-platform architecture
+Android, iOS, desktop, web and future console clients use a unified versioned client protocol connected to authoritative game servers for identity, simulation and networking. Material, economy, ownership and world services maintain one persistent universe. Platform clients must not create separate economies, duplicate resources or conflicting ownership records.
+
+## 61. Cross-progression
+Players can begin on Android, continue on Windows, access businesses via browser, manage property on iPhone and return without losing progress. Character identity, inventory, property, finances, skills, relationships and location remain consistent. Concurrent sessions prevent character and inventory duplication. Authoritative online state takes precedence; offline simulated single-player saves must not introduce assets or financial claims into the online economy.
+
+## 62. Adaptive interfaces and controls
+Identical underlying gameplay rules with layouts adapted to screen size and input. Mobile touch controls and compact menus; desktop expanded interfaces and keyboard shortcuts. Support portrait and landscape, touchscreen, keyboard, mouse and game controllers, configurable bindings and accessibility options.
+
+## 63. Platform priorities
+| Priority | Platform | Stage |
+|---|---|---|
+| P0 | Android | Initial framework |
+| P0 | Web browser | Initial framework |
+| P0 | Windows | Initial framework |
+| P1 | iOS | Compatibility expansion |
+| P1 | Linux | Compatibility expansion |
+| P1 | macOS | Compatibility expansion |
+| P2 | Steam Deck | Controller optimization |
+| P3 | Consoles | Future certification |
+
+Integrate compatibility into existing phases: baseline platform inventory in Phase 00; responsive controls and device benchmarks in Phase 01; portable data and saves in Phases 02–04; authoritative cross-play and cross-progression in Phases 07–08; platform financial/distribution compliance in Phase 12. These are targets, not verified Tesana capabilities.
+
+## 64. Cross-platform acceptance tests
+| Test ID | Requirement |
+|---|---|
+| DIM-XPL-001 | Identical simulation rules across platforms |
+| DIM-XPL-002 | Persistent character identity across devices |
+| DIM-XPL-003 | Cross-platform multiplayer |
+| DIM-XPL-004 | Cross-device save synchronization |
+| DIM-XPL-005 | Concurrent session duplication prevention |
+| DIM-XPL-006 | Responsive portrait and landscape layouts |
+| DIM-XPL-007 | Touch, keyboard, mouse and controller support |
+| DIM-XPL-008 | Consistent financial and ownership records |
+| DIM-XPL-009 | Platform-specific performance benchmarks |
+| DIM-XPL-010 | Recovery after device or network interruption |
+| DIM-XPL-011 | Client and server version compatibility |
+| DIM-XPL-012 | Platform-specific financial and distribution compliance |
+
+## 65. Platform-independent development
+Keep simulation independent of operating systems, rendering engines, hardware, inputs, storefronts and wallet providers. Platform adapters handle differences without changing fundamental laws. External cryptocurrency functionality may require restrictions on particular platforms due to storefront policies and financial regulations. No platform support or certification is claimed until tested and approved.
+
 # Final assessment
 One persistent material, geographic and economic simulation underpinning civilization gameplay. Finite solar system, Earth-derived Terra, stable geography, conserved resources, accountable transformations, interconnected economy, regional simulation, player civilization, sanctuaries, transport/security, technology, conditional protection and eventual regulated settlement.
 
@@ -327,4 +374,4 @@ Every resource has an origin. Every transformation has a purpose. Every transact
 DIMENSIUS — A Living Material Civilization
 NEWPORT RIVER COMPANY — Open Research. Innovation. Imagination.
 
-Documentation note: consolidated textual rendering of the approved chat draft, not a verbatim reproduction. Historical source documents retain supporting details; proposed scales, capacity, technology and settlement remain unvalidated. 10 laws, six ledgers, 14 phases, 50 interfaces and 41 acceptance requirements.
+Documentation note: consolidated textual rendering of the approved chat draft, not a verbatim reproduction. Historical source documents retain supporting details; proposed scales, capacity, technology and settlement remain unvalidated. 10 laws, six ledgers, 14 phases, 50 interfaces and 53 acceptance requirements.
