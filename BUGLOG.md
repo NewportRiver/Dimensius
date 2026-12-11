@@ -243,7 +243,7 @@ A stone furnace cannot be placed on a wooden floor. Placement returns "Tile occu
 3. Observe placement rejection.
 
 #### Expected Behavior
-Compatible functional objects can be placed on constructed flooring without replacing it. Occupancy checks distinguish structural layers from object footprints.
+A stone furnace can be placed on compatible wooden flooring without replacing the floor or incorrectly reporting tile occupancy.
 
 #### Actual Behavior
 Tester reports "Tile occupied" and furnace placement fails.
@@ -252,15 +252,13 @@ Tester reports "Tile occupied" and furnace placement fails.
 Tester narrative; no screenshot supplied.
 
 #### Developer Notes
-Investigate whether occupancy is modeled as a single object per tile. Proposed separate terrain, foundation, floor, functional object, wall boundary and roof layers, with compatibility and structural dependency checks. Future fire safety and load rules should be explicit rather than blanket occupancy rejection. Verify save compatibility and migration before changing schema. Root cause and scope unverified.
+Investigate the occupancy check; root cause and scope remain unverified. Broader multilayer construction, foundations, structural supports, material compatibility, load limits and fire hazards are tracked separately as [DIM-M1-009](FEATURES.md). Preserve save compatibility. The original report is retained in Git history.
 
 #### Acceptance Criteria
-- [ ] Compatible functional objects can be placed on floors, including a stone furnace on a wooden floor where permitted by explicit safety rules.
-- [ ] Houses and workshops can be furnished.
-- [ ] Incompatible objects cannot overlap.
-- [ ] Layers can be inspected and removed subject to structural dependencies.
-- [ ] Failed placement does not consume materials.
-- [ ] Construction layers persist across saves and reloads.
+- [ ] Stone furnace placement on compatible wooden flooring succeeds without an incorrect tile-occupied error.
+- [ ] Floor remains intact and furnace is usable.
+- [ ] Genuine object overlaps are rejected without consuming materials.
+- [ ] Furnace and floor persist after saving and reloading.
 
 #### Resolution
 - Fixed in build: Pending
