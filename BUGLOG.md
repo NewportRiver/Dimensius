@@ -24,6 +24,7 @@
 | DIM-M1-004 | 2026-12-10 | 20:36 EST | UNKNOWN | Duplicate action notifications | Low | OPEN |
 | DIM-M1-005 | 2026-12-10 | 20:43 EST | UNKNOWN | Wood crafting byproduct loss | High | OPEN |
 | DIM-M1-006 | 2026-12-10 | 20:47 EST | UNKNOWN | Missing harvesting and crafting tool requirements | Medium | OPEN |
+| DIM-M1-007 | 2026-12-10 | 20:56 EST | UNKNOWN | Cannot place structures on constructed floors | High | OPEN |
 
 ## Report template
 
@@ -346,6 +347,53 @@ Do not restrict current alpha testing. Proposed data-driven tool requirements pe
 - [ ] Missing tools produce clear feedback without consuming resources.
 - [ ] Proposed tool durability and efficiency rules are defined and tested.
 - [ ] Proposed developer testing bypass is isolated from normal gameplay.
+
+#### Resolution
+- Fixed in build: Pending
+- Date resolved: Pending
+- Time resolved: Pending
+- Retest result: Pending
+
+### DIM-M1-007 — Cannot Place Structures on Constructed Floors
+
+- Date reported: 2026-12-10
+- Time reported: 20:56 EST (UTC-05:00; logging time)
+- Build version: UNKNOWN
+- Milestone: 1
+- Testing phase: Alpha
+- Reported by: Alpha tester
+- Platform: UNKNOWN
+- Device: UNKNOWN
+- Severity: High (provisional)
+- Status: OPEN
+
+#### Description
+A stone furnace cannot be placed on a wooden floor. Placement returns "Tile occupied". This potentially prevents furnishing houses and workshops.
+
+#### Steps to Reproduce
+1. Construct a wooden floor.
+2. Attempt to place a stone furnace on that floor.
+3. Observe placement rejection.
+
+#### Expected Behavior
+Compatible functional objects can be placed on constructed flooring without replacing it. Occupancy checks distinguish structural layers from object footprints.
+
+#### Actual Behavior
+Tester reports "Tile occupied" and furnace placement fails.
+
+#### Screenshots / Evidence
+Tester narrative; no screenshot supplied.
+
+#### Developer Notes
+Investigate whether occupancy is modeled as a single object per tile. Proposed separate terrain, foundation, floor, functional object, wall boundary and roof layers, with compatibility and structural dependency checks. Future fire safety and load rules should be explicit rather than blanket occupancy rejection. Verify save compatibility and migration before changing schema. Root cause and scope unverified.
+
+#### Acceptance Criteria
+- [ ] Compatible functional objects can be placed on floors, including a stone furnace on a wooden floor where permitted by explicit safety rules.
+- [ ] Houses and workshops can be furnished.
+- [ ] Incompatible objects cannot overlap.
+- [ ] Layers can be inspected and removed subject to structural dependencies.
+- [ ] Failed placement does not consume materials.
+- [ ] Construction layers persist across saves and reloads.
 
 #### Resolution
 - Fixed in build: Pending
