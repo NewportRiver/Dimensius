@@ -19,6 +19,7 @@
 |---|---|---|---|---|---|---|
 
 | DIM-M1-001 | 2026-12-10 | 20:12 EST | UNKNOWN | Incomplete water physics and lakebed hydrology | High | OPEN |
+| DIM-M1-002 | 2026-12-10 | 20:25 EST | UNKNOWN | Topsoil lost when returned to terrain | High | OPEN |
 
 ## Report template
 
@@ -114,3 +115,51 @@ Use a bounded, mobile-friendly conservative tile hydrology model; track water so
 - Time resolved: Pending
 - Retest result: Pending
 
+### DIM-M1-002 — Topsoil Lost When Returned to Terrain
+
+- Date reported: 2026-12-10
+- Time reported: 20:25 EST (UTC-05:00; logging time)
+- Build version: UNKNOWN
+- Milestone: 1
+- Testing phase: Alpha
+- Reported by: Alpha tester
+- Platform: UNKNOWN
+- Device: UNKNOWN
+- Severity: High (provisional)
+- Status: OPEN
+
+#### Description
+Topsoil excavated from a block is lost when dumped back onto that same block; the topsoil layer does not return.
+
+#### Steps to Reproduce
+1. Excavate topsoil from a terrain block.
+2. Deposit the excavated topsoil onto the same block.
+3. Inspect the terrain and resource quantity.
+
+#### Expected Behavior
+Transfer the deposited quantity into the terrain, restoring the corresponding topsoil layer and elevation where applicable. Reject invalid deposits without consuming resources.
+
+#### Actual Behavior
+Tester reports that the resource disappears and topsoil is not restored.
+
+#### Screenshots / Evidence
+Tester narrative; no screenshot supplied.
+
+#### Developer Notes
+Investigate inventory-to-terrain transaction and terrain layer persistence. Use atomic transfers and conservation checks. Root cause not yet verified. Related conservation principle: DIM-M1-001.
+
+#### Acceptance Criteria
+- [ ] Excavation transfers the correct quantity into inventory.
+- [ ] Deposition transfers the correct quantity into terrain.
+- [ ] Deposited topsoil restores the corresponding layer.
+- [ ] Partial deposits restore proportional soil depth.
+- [ ] Topsoil can be transferred between blocks.
+- [ ] Failed deposits do not consume resources.
+- [ ] Terrain modifications persist across saves and reloads.
+- [ ] Repeated excavation and deposition neither destroy nor duplicate resources.
+
+#### Resolution
+- Fixed in build: Pending
+- Date resolved: Pending
+- Time resolved: Pending
+- Retest result: Pending
