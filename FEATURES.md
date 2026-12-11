@@ -23,6 +23,7 @@
 | DIM-M1-006 | 2026-12-10 | 20:47 EST | UNKNOWN | Missing harvesting and crafting tool requirements | Medium | OPEN |
 | DIM-M1-008 | 2026-12-10 | 21:00 EST | UNKNOWN | Pinch-to-zoom camera controls | Medium | OPEN |
 | DIM-M1-009 | 2026-12-10 | 20:56 EST | UNKNOWN | Multilayer construction and structural architecture | TBD | OPEN |
+| DIM-M1-010 | 2026-12-11 | 11:42 EST | UNKNOWN | Directional resource harvesting | TBD | OPEN |
 
 ## Feature report template
 
@@ -282,6 +283,42 @@ Enable residential, commercial and industrial construction without conflating fl
 
 #### Dependencies / Developer Notes
 Inspect existing occupancy schema and verify save compatibility and migration. Coordinate with DIM-M1-007; the immediate furnace placement defect need not wait for the full architecture. Detailed implementation scope and target milestone remain TBD.
+
+#### Implementation
+- Implemented in build: Pending
+- Date / time: Pending
+- Verification result: Pending
+
+### DIM-M1-010 — Directional Resource Harvesting
+
+- Date reported: 2026-12-11
+- Time reported: 11:42 EST (UTC-05:00; logging time)
+- Build version: UNKNOWN
+- Milestone reported: 1
+- Target milestone: TBD
+- Priority: Medium (proposed)
+- Status: OPEN
+- Platform: Touchscreen web preview
+
+#### Current Behavior
+Tester reports needing to touch a resource block before harvesting. Screenshot shows character adjacent to a stone block while the interaction panel displays Water at tile 17,-21 and "Too far — move closer"; Dig button is visible.
+
+#### Requested Improvement
+Pressing Dig automatically targets and harvests the adjacent resource block in the character's facing direction, without preliminary touchscreen selection.
+
+#### Rationale
+Enable two-thumb movement and harvesting without repeated tile selection.
+
+#### Acceptance Criteria
+- [ ] Dig targets the adjacent block in the facing direction without preliminary selection.
+- [ ] Changing facing direction updates the target.
+- [ ] Stale distant selections do not override directional harvesting.
+- [ ] Manual tile inspection remains available.
+- [ ] Range, inventory capacity and future tool requirements remain enforced.
+- [ ] One button press triggers one harvesting action.
+
+#### Dependencies / Developer Notes
+Verify existing targeting and facing logic; manual inspection behavior and target precedence are proposed design details. Screenshot supplied in alpha testing conversation (1000020441.jpg); not uploaded to repository.
 
 #### Implementation
 - Implemented in build: Pending
