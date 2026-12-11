@@ -22,6 +22,7 @@
 | DIM-M1-003 | 2026-12-10 | 20:29 EST | UNKNOWN | Inventory weight measurement units | Low | OPEN |
 | DIM-M1-006 | 2026-12-10 | 20:47 EST | UNKNOWN | Missing harvesting and crafting tool requirements | Medium | OPEN |
 | DIM-M1-008 | 2026-12-10 | 21:00 EST | UNKNOWN | Pinch-to-zoom camera controls | Medium | OPEN |
+| DIM-M1-009 | 2026-12-10 | 20:56 EST | UNKNOWN | Multilayer construction and structural architecture | TBD | OPEN |
 
 ## Feature report template
 
@@ -250,3 +251,39 @@ Proposed world-camera zoom independent of HUD, bounded zoom range, gesture arbit
 - Date resolved: Pending
 - Time resolved: Pending
 - Retest result: Pending
+
+### DIM-M1-009 — Multilayer Construction and Structural Architecture
+
+- Date reported: 2026-12-10 (original report DIM-M1-007)
+- Time reported: 20:56 EST (UTC-05:00; original logging time)
+- Extracted into feature register: 2026-12-11
+- Build version: UNKNOWN
+- Milestone reported: 1
+- Target milestone: TBD
+- Priority: TBD
+- Status: OPEN
+- Related defect: [DIM-M1-007](BUGLOG.md)
+
+#### Current Behavior
+The original furnace placement report suggests that floor and functional object occupancy may conflict. The underlying architecture is unverified.
+
+#### Requested Improvement
+Support independent compatible terrain, foundation, floor, functional object, wall boundary and roof layers. Define structural supports, load limits, material compatibility and fire hazards as explicit simulation rules.
+
+#### Rationale
+Enable residential, commercial and industrial construction without conflating flooring with furniture or equipment occupancy.
+
+#### Acceptance Criteria
+- [ ] Compatible construction layers coexist and can be independently inspected and removed subject to structural dependencies.
+- [ ] Foundations and structural supports are modeled.
+- [ ] Material compatibility, structural load limits and fire hazards have explicit rules.
+- [ ] Invalid overlaps and placements are rejected without material loss.
+- [ ] Layered construction persists across saves and reloads.
+
+#### Dependencies / Developer Notes
+Inspect existing occupancy schema and verify save compatibility and migration. Coordinate with DIM-M1-007; the immediate furnace placement defect need not wait for the full architecture. Detailed implementation scope and target milestone remain TBD.
+
+#### Implementation
+- Implemented in build: Pending
+- Date / time: Pending
+- Verification result: Pending
