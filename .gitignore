@@ -1,0 +1,9 @@
+node_modules/
+dist/
+public/decoders/
+.env
+.env.*
+!.env.example
+*.local
+.cache/
+.DS_Store

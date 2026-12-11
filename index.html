@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<title>Dimensius</title>
+<style>
+:root{--navy:#0b1530;--navy2:#13234f;--navy3:#1b2f66;--gold:#d6a94a;--gold2:#f2d27a;--gold3:#8a6a24;--parch:#efe2bd;--parch2:#dcc994;--ink:#2a1d0c;--bad:#e0675f;--good:#7fd08a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overscroll-behavior:none;background:#050a1a;overflow:hidden;font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;color:var(--parch);touch-action:none;user-select:none;-webkit-user-select:none}
+#app{position:fixed;left:0;right:0;top:var(--appT,0px);height:var(--appH,100%);overflow:hidden}
+#game{position:absolute;inset:0}
+#game canvas{image-rendering:pixelated;image-rendering:crisp-edges;display:block}
+#ui{position:absolute;inset:0;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#ui>*{pointer-events:none}
+#ui>.screen,#ui>.dlg{pointer-events:auto}
+.panel{background:linear-gradient(#14264f,#0b1530);border:3px solid var(--gold);border-radius:3px;box-shadow:0 0 0 2px #4a360d,inset 0 0 0 2px #0b1530,inset 0 0 0 3px var(--gold3),0 6px 18px #000a}
+.btn{font:inherit;font-weight:700;letter-spacing:.4px;color:var(--parch);background:linear-gradient(#24407f,#1b2f66);border:2px solid var(--gold);border-radius:3px;padding:9px 14px;min-height:44px;cursor:pointer;pointer-events:auto;box-shadow:inset 0 0 0 1px #0b1530,0 2px 0 #4a360d;touch-action:manipulation}
+.btn:active{transform:translateY(2px);box-shadow:inset 0 0 0 1px #0b1530}
+.btn:disabled,.btn.off{opacity:.45;cursor:not-allowed}
+.btn.gold{background:linear-gradient(#e8c261,#b88a2a);color:#2a1d0c;border-color:#fff1b8}
+.btn.small{min-height:34px;padding:5px 10px;font-size:13px}
+.btn.danger{border-color:var(--bad)}
+.parch{font-size:14px;background:linear-gradient(#f2e6c4,#e3d3a2);color:var(--ink);border:2px solid #a9843a;border-radius:3px;padding:8px 10px}
+.muted{opacity:.72;font-size:13px}
+h1,h2,h3{margin:0;font-family:Georgia,"Times New Roman",serif;letter-spacing:1px}
+.hidden{display:none!important}
+/* HUD */
+#hud{position:absolute;left:8px;right:8px;top:8px;display:flex;gap:8px;align-items:flex-start;justify-content:space-between}
+#chip{padding:6px 10px;min-width:150px;max-width:60vw;pointer-events:auto}
+#chip .nm{font-weight:700;font-size:14px;color:var(--gold2)}
+.bar{height:8px;background:#050a1a;border:1px solid var(--gold3);border-radius:2px;margin-top:4px;overflow:hidden}
+.bar>i{display:block;height:100%;background:linear-gradient(#f2d27a,#d6a94a)}
+.bar.full>i{background:linear-gradient(#e8837a,#c0463e)}
+#coords{font-size:11px;opacity:.85;margin-top:3px;pointer-events:auto}
+#topbtns{display:flex;gap:6px}
+#card{position:absolute;left:8px;top:96px;width:min(330px,calc(100vw - 16px));padding:10px;pointer-events:auto;max-height:46vh;overflow:auto}
+#card h3{font-size:16px;color:var(--gold2)}
+#card .els{font-size:12px;margin:4px 0;opacity:.9}
+#card .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+#toasts{position:absolute;left:50%;transform:translateX(-50%);top:calc(8px);display:flex;flex-direction:column;align-items:center;gap:4px;width:min(460px,92vw)}
+.toast{background:#0b1530ee;border:2px solid var(--gold);padding:6px 12px;border-radius:3px;font-size:14px;font-weight:600;animation:fade 3.6s forwards}
+.toast.bad{border-color:var(--bad);color:#ffd5d1}
+@keyframes fade{0%{opacity:0;transform:translateY(-6px)}8%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0}}
+/* controls */
+#touch{position:absolute;left:0;right:0;bottom:0;height:0}
+#stickzone{position:absolute;left:14px;bottom:18px;width:136px;height:136px;border-radius:50%;background:#0b153099;border:3px solid var(--gold3);pointer-events:auto;touch-action:none;display:none}
+body.touch #stickzone{display:block}
+#knob{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:radial-gradient(#f2d27a,#b88a2a);border:3px solid #fff1b8;box-shadow:0 2px 6px #000a}
+#actions{position:absolute;right:12px;bottom:16px;display:grid;grid-template-columns:repeat(3,auto);gap:8px;align-items:end;justify-items:end;pointer-events:none}
+#actions .btn{pointer-events:auto}
+#digbtn{grid-column:1/4;width:104px;height:70px;font-size:20px}
+body:not(.touch) #digbtn{width:auto;height:auto;min-height:44px;font-size:16px;grid-column:auto}
+body:not(.touch) #actions{grid-template-columns:repeat(4,auto)}
+kbd{font-family:inherit;font-size:11px;background:#0b1530;border:1px solid var(--gold3);border-radius:2px;padding:0 4px;margin-left:5px;opacity:.85}
+body.touch kbd{display:none}
+/* sheet */
+#sheet{position:absolute;display:flex;flex-direction:column;pointer-events:auto;overflow:hidden}
+#sheet .hd{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-bottom:2px solid var(--gold3)}
+#sheet .hd h2{font-size:18px;color:var(--gold2)}
+#sheet .bd{overflow:auto;padding:10px;flex:1;-webkit-overflow-scrolling:touch;touch-action:none}
+@media (orientation:landscape){#sheet{top:8px;bottom:8px;right:8px;width:min(440px,50vw)}}
+@media (orientation:portrait){#sheet{left:6px;right:6px;bottom:6px;height:min(70%,600px)}}
+.row{display:flex;gap:8px;align-items:center}
+.card{margin-bottom:8px}
+.card h4{margin:0 0 3px;font-size:15px;font-family:Georgia,serif}
+.sw{display:inline-block;width:12px;height:12px;border:1px solid #000;vertical-align:-1px;margin-right:6px}
+.kv{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:1px 0}
+.need.ok{color:#1d6b2e}.need.no{color:#9b2d25;font-weight:700}
+.tag{display:inline-block;font-size:11px;padding:1px 6px;border-radius:2px;background:#0b1530;color:var(--gold2);border:1px solid var(--gold3);margin-left:4px}
+/* screens */
+.screen{position:absolute;inset:0;pointer-events:auto;overflow:auto;background:radial-gradient(ellipse at 50% 20%,#1b2f66cc 0,#0b1530dd 55%,#050a1aee 100%);display:flex;flex-direction:column;align-items:center;padding:calc(env(safe-area-inset-top) + 16px) 14px 24px;touch-action:none}
+
+.title{font-size:clamp(34px,9vw,64px);color:var(--gold2);text-shadow:0 3px 0 #6e4f12,0 0 18px #d6a94a55;letter-spacing:6px;margin-top:2vh;text-align:center}
+.tag2{font-style:italic;color:var(--parch2);margin:6px 0 18px;text-align:center;font-size:14px}
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;width:min(900px,100%)}
+.slot{padding:12px;position:relative}
+.slot h3{color:var(--gold2);font-size:16px;margin-bottom:4px}
+.form{width:min(920px,100%);display:grid;grid-template-columns:1fr;gap:12px;position:relative}
+@media (min-width:760px) and (orientation:landscape){.form{grid-template-columns:1fr 1fr}}
+.form .panel{padding:12px}
+.swatches{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px}
+.swatch{width:34px;height:34px;border:3px solid var(--gold3);border-radius:3px;cursor:pointer;pointer-events:auto}
+.swatch.on{border-color:var(--gold2);box-shadow:0 0 0 2px #fff1b8}
+.screen{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.screen,.screen *,#sheet .bd,#sheet .bd *,#diag .body,#diag .body *,#card,#card *{touch-action:none}
+body.kb .screen{padding-bottom:55vh}
+input[type=text]{font:inherit;width:100%;padding:10px;background:#050a1a;color:var(--parch);border:2px solid var(--gold);border-radius:3px;min-height:44px;pointer-events:auto;user-select:text;-webkit-user-select:text;touch-action:none}
+#preview{width:128px;height:128px;image-rendering:pixelated;background:#4d9a3a;border:3px solid var(--gold);border-radius:3px}
+.attr{display:flex;align-items:center;gap:8px;margin:5px 0}
+.attr .n{flex:1}.attr b{width:24px;text-align:center;font-size:18px}
+.dlg{position:absolute;inset:0;background:#000a;display:flex;align-items:center;justify-content:center;pointer-events:auto;padding:14px}
+.dlg .panel{max-width:460px;padding:16px}
+/* diagnostics */
+#diag{position:absolute;inset:0;background:#050a1af2;pointer-events:auto;display:flex;flex-direction:column}
+#diag .tabs{display:flex;gap:4px;padding:8px 8px 0;flex-wrap:wrap;border-bottom:2px solid var(--gold3)}
+#diag .tab{padding:7px 10px;font-size:13px;font-weight:700;background:#13234f;border:2px solid var(--gold3);border-bottom:none;border-radius:3px 3px 0 0;cursor:pointer;pointer-events:auto}
+#diag .tab.on{background:var(--gold);color:var(--ink)}
+#diag .body{flex:1;overflow:auto;padding:10px;font-size:12.5px;touch-action:none;user-select:text;-webkit-user-select:text}
+table{border-collapse:collapse;width:100%;margin:6px 0 12px}
+th,td{border:1px solid #3a4a7a;padding:3px 6px;text-align:right;font-size:12px;overflow-wrap:anywhere}
+th:first-child,td:first-child{text-align:left}
+th{background:#13234f;color:var(--gold2)}
+.ok{color:var(--good)}.bad{color:var(--bad)}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+@media (orientation:portrait){#card{top:auto;bottom:176px;right:8px;width:auto;max-height:34vh}.sheet-open #card{display:none}}
+@media (max-height:460px){#card{max-height:50vh;top:62px}#stickzone{width:112px;height:112px;bottom:10px}#actions{bottom:8px}}
+</style>
+</head>
+<body>
+<div id="app"><div id="game"></div><div id="ui"></div></div>
+<script data-tesana-bootstrap type="application/json" id="tesana-bootstrap-data">{"gameId": "8acc8fe9-09cd-427a-8eca-73d278547f23", "endpoint": "https://d3cbjx3gy93tul.cloudfront.net"}</script>
+<script data-tesana-bootstrap>
+  // Set the bootstrap BEFORE the SDK loads: its init() reads this
+  // synchronously. Reversing these two tags silently forces the SDK
+  // into its offline path.
+  (function () {
+    try {
+      var d = document.getElementById('tesana-bootstrap-data');
+      var cfg = d ? JSON.parse(d.textContent || '{}') : {};
+      window.__TESANA__ = Object.assign({}, window.__TESANA__ || {}, cfg);
+    } catch (e) { /* malformed bootstrap: the SDK's own offline path takes over */ }
+  })();
+</script>
+<script data-tesana-bootstrap src="https://unpkg.com/@tesana/sdk@1.6.5/dist/tesana.iife.js"></script>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

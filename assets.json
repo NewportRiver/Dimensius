@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "game": "game-20261210-511cf9b6",
+  "sources": {
+    "generated": "made for this game by Tesana's AI generators",
+    "library": "taken from Tesana's asset library",
+    "uploaded": "uploaded by your team",
+    "project": "written in the project (by the game's code or by hand); no generation record"
+  },
+  "counts": {
+    "generated": 8,
+    "library": 0,
+    "uploaded": 0,
+    "project": 1
+  },
+  "assets": [
+    {
+      "path": "assets/ui/app_icon.webp",
+      "kind": "image",
+      "bytes": 95390,
+      "source": "generated",
+      "role": "store art"
+    },
+    {
+      "path": "assets/ui/banner.webp",
+      "kind": "image",
+      "bytes": 176804,
+      "source": "generated",
+      "role": "store art"
+    },
+    {
+      "path": "assets/ui/cover.webp",
+      "kind": "image",
+      "bytes": 176540,
+      "source": "generated",
+      "role": "store art"
+    },
+    {
+      "path": "assets/ui/cover_sm.webp",
+      "kind": "image",
+      "bytes": 60946,
+      "source": "generated",
+      "role": "store art"
+    },
+    {
+      "path": "assets/ui/explore_frame.webp",
+      "kind": "image",
+      "bytes": 48820,
+      "source": "generated",
+      "role": "store art"
+    },
+    {
+      "path": "assets/ui/explore_frame_sm.webp",
+      "kind": "image",
+      "bytes": 9296,
+      "source": "generated",
+      "role": "store art"
+    },
+    {
+      "path": "assets/ui/input.json",
+      "kind": "data",
+      "bytes": 44,
+      "source": "project"
+    },
+    {
+      "path": "assets/ui/title_poster.webp",
+      "kind": "image",
+      "bytes": 36616,
+      "source": "generated",
+      "role": "store art"
+    },
+    {
+      "path": "assets/ui/title_poster_sm.webp",
+      "kind": "image",
+      "bytes": 6108,
+      "source": "generated",
+      "role": "store art"
+    }
+  ]
+}
