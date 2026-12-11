@@ -125,4 +125,6 @@
 - Repository privacy: verified private.
 - Original Android source preservation: verified by pre/post file metadata and checksum comparison.
 - Imported source accounting: verified by inventory and post-copy checksum comparison.
-- Working tree and remote HEAD: recorded at mission completion below.
+- Working tree: clean after commit and push.
+- Local and remote branch HEAD after verification: `e2e8fa3d0342adad59d29d0e75c455c7ba258c96`.
+- Branch URL: https://github.com/NewportRiver/Dimensius/tree/feature/tesana-milestone-001
