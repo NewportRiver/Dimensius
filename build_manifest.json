@@ -1,0 +1,33 @@
+{
+  "build_version": "6ed4dc116209",
+  "game_name": "game-20261210-511cf9b6",
+  "built_at": "2026-12-11T02:46:52.186202",
+  "runtime": "web",
+  "files": {
+    "tesana-shell.js": 64006,
+    "index.html": 9959,
+    "tesana-play.js": 216911,
+    "decoders/basis/basis_transcoder.js": 57529,
+    "decoders/basis/basis_transcoder.wasm": 527333,
+    "decoders/draco/draco_decoder.js": 719410,
+    "decoders/draco/draco_decoder.wasm": 285747,
+    "decoders/draco/draco_wasm_wrapper.js": 58763,
+    "decoders/draco/gltf/draco_decoder.js": 512465,
+    "decoders/draco/gltf/draco_decoder.wasm": 192420,
+    "decoders/draco/gltf/draco_wasm_wrapper.js": 58456,
+    "assets/ui/title_poster_sm.webp": 6108,
+    "assets/ui/cover_sm.webp": 60946,
+    "assets/ui/explore_frame.webp": 48820,
+    "assets/ui/title_poster.webp": 36616,
+    "assets/ui/app_icon.webp": 95390,
+    "assets/ui/storefront.json": 1207,
+    "assets/ui/banner.webp": 176804,
+    "assets/ui/explore_frame_sm.webp": 9296,
+    "assets/ui/input.json": 44,
+    "assets/ui/.storefront_pieces.json": 513,
+    "assets/ui/cover.webp": 176540,
+    "assets/ui/.storefront_pass.json": 3706,
+    "_app/index-BPRDV7ne.js": 112463,
+    "_app/phaser-Jt__PiWe.js": 1208076
+  }
+}

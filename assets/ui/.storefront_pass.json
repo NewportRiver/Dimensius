@@ -1,0 +1,121 @@
+{
+  "status": "complete",
+  "started_at": "2026-12-10T17:36:58Z",
+  "pieces": {
+    "make": [
+      "poster",
+      "copy",
+      "cover",
+      "banner",
+      "app_icon"
+    ],
+    "kept": {},
+    "made": [
+      "app_icon",
+      "banner",
+      "copy",
+      "cover",
+      "poster"
+    ]
+  },
+  "poster": {
+    "frames": [
+      "t=4.5s",
+      "t=8.4s",
+      "t=12.8s"
+    ],
+    "errors": [],
+    "raf_per_second": 2188,
+    "viewport": "1280x720",
+    "picked": {
+      "frame": "t=4.5s",
+      "detail": 22.9
+    },
+    "files": {
+      "title_poster.webp": "/var/games/game-20261210-511cf9b6/assets/ui/title_poster.webp",
+      "title_poster_sm.webp": "/var/games/game-20261210-511cf9b6/assets/ui/title_poster_sm.webp"
+    }
+  },
+  "metadata": {
+    "tagline": "Live a life. Discover a world. Build a civilization. Leave a legacy. Start a fresh world in one of three save slots.",
+    "description": "**Dimensius** is a browser game about living a life in a persistent world. The title screen shows three save slots, World 1, World 2 and World 3, each empty and ready for a **New World** to be discovered.\n\nBehind the menu is a tile-based map with deep blue water, sandy shores, green grassland, small trees and a few stone-blue blocks. It gives a first look at the terrain you will explore.\n\nYou can also **Restore a backup file** or open **Diagnostics** from the menu. The footer shows you are playing as a guest player, with saves listed as tesana-cloud, and labels this build Milestone DIM-TES-001 from Newport River Company.\n\nThis frame shows only the start menu, so the details of gameplay beyond the tagline are not shown here.",
+    "color_theme": "midnight",
+    "font_family": "classic",
+    "border_radius": "none",
+    "category_slug": "simulation",
+    "tag_slugs": [
+      "world-building",
+      "sandbox",
+      "pixel-art",
+      "exploration",
+      "civilization"
+    ],
+    "kit": {
+      "theme": "persistent tile-based world of oceans, shores and grassland at night",
+      "genre": "life and civilization sandbox",
+      "style": "pixel",
+      "mood": "adventurous",
+      "elements": [
+        "three world save slots",
+        "deep blue ocean and sandy coastline",
+        "small pixel trees on grassland",
+        "stone-blue building blocks",
+        "golden framed menu cards"
+      ]
+    },
+    "from_model": true,
+    "title": "Dimensius"
+  },
+  "model": {
+    "model": "claude-sonnet-5-5",
+    "url": "http://127.0.0.1:8790/model/anthropic~claude-sonnet-5.5/v1/messages",
+    "ok": true,
+    "status": 200,
+    "seconds": 4.4,
+    "input_tokens": 1653,
+    "output_tokens": 498
+  },
+  "kit": {
+    "status": "complete",
+    "pid": 281413,
+    "boot_id": "b67f62db-f3fb-4303-a54d-ece6f8cca064",
+    "pid_start": 383942810,
+    "items": [
+      "cover",
+      "banner",
+      "app_icon"
+    ],
+    "dispatched_at": "2026-12-10T17:37:17Z",
+    "try": 1,
+    "waited_out": false,
+    "results": [
+      {
+        "type": "cover",
+        "success": true,
+        "path": "/var/games/game-20261210-511cf9b6/assets/ui/cover.webp",
+        "smallPath": "/var/games/game-20261210-511cf9b6/assets/ui/cover_sm.webp"
+      },
+      {
+        "type": "banner",
+        "success": true,
+        "path": "/var/games/game-20261210-511cf9b6/assets/ui/banner.webp"
+      },
+      {
+        "type": "app_icon",
+        "success": true,
+        "path": "/var/games/game-20261210-511cf9b6/assets/ui/app_icon.webp"
+      }
+    ],
+    "files": [
+      "app_icon.webp",
+      "banner.webp",
+      "cover.webp",
+      "cover_sm.webp",
+      "explore_frame.webp",
+      "explore_frame_sm.webp",
+      "title_poster.webp",
+      "title_poster_sm.webp"
+    ]
+  },
+  "seconds": 40.0
+}

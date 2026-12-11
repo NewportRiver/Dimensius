@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "generated_at": "2026-12-10T17:37:17Z",
+  "tagline": "Live a life. Discover a world. Build a civilization. Leave a legacy. Start a fresh world in one of three save slots.",
+  "description": "**Dimensius** is a browser game about living a life in a persistent world. The title screen shows three save slots, World 1, World 2 and World 3, each empty and ready for a **New World** to be discovered.\n\nBehind the menu is a tile-based map with deep blue water, sandy shores, green grassland, small trees and a few stone-blue blocks. It gives a first look at the terrain you will explore.\n\nYou can also **Restore a backup file** or open **Diagnostics** from the menu. The footer shows you are playing as a guest player, with saves listed as tesana-cloud, and labels this build Milestone DIM-TES-001 from Newport River Company.\n\nThis frame shows only the start menu, so the details of gameplay beyond the tagline are not shown here.",
+  "theme": {
+    "color_theme": "midnight",
+    "font_family": "classic",
+    "border_radius": "none"
+  },
+  "category_slug": "simulation",
+  "tag_slugs": [
+    "world-building",
+    "sandbox",
+    "pixel-art",
+    "exploration",
+    "civilization"
+  ]
+}
