@@ -20,6 +20,7 @@
 
 | DIM-M1-001 | 2026-12-10 | 20:12 EST | UNKNOWN | Incomplete water physics and lakebed hydrology | High | OPEN |
 | DIM-M1-002 | 2026-12-10 | 20:25 EST | UNKNOWN | Topsoil lost when returned to terrain | High | OPEN |
+| DIM-M1-003 | 2026-12-10 | 20:29 EST | UNKNOWN | Inventory weight measurement units | Low | OPEN |
 
 ## Report template
 
@@ -157,6 +158,51 @@ Investigate inventory-to-terrain transaction and terrain layer persistence. Use 
 - [ ] Failed deposits do not consume resources.
 - [ ] Terrain modifications persist across saves and reloads.
 - [ ] Repeated excavation and deposition neither destroy nor duplicate resources.
+
+#### Resolution
+- Fixed in build: Pending
+- Date resolved: Pending
+- Time resolved: Pending
+- Retest result: Pending
+
+### DIM-M1-003 — Inventory Weight Measurement Units
+
+- Date reported: 2026-12-10
+- Time reported: 20:29 EST (UTC-05:00; logging time)
+- Build version: UNKNOWN
+- Milestone: 1
+- Testing phase: Alpha
+- Reported by: Alpha tester
+- Platform: UNKNOWN
+- Device: UNKNOWN
+- Severity: Low (provisional)
+- Status: OPEN
+- Classification: UI preference / enhancement
+
+#### Description
+All inventory weights are displayed in kilograms. Tester prefers pounds (lbs).
+
+#### Steps to Reproduce
+1. Open inventory.
+2. Observe resource weight units.
+
+#### Expected Behavior
+Display inventory weights in pounds. Proposed enhancement: default to pounds and offer a metric/imperial setting.
+
+#### Actual Behavior
+Inventory displays kilograms.
+
+#### Screenshots / Evidence
+Tester narrative.
+
+#### Developer Notes
+Recommended: retain canonical kilograms internally and convert for display using 1 kg = approximately 2.20462262 lb. Do not change physical quantities or carrying limits when switching units.
+
+#### Acceptance Criteria
+- [ ] Inventory weights display in pounds by default.
+- [ ] Proposed metric/imperial setting is available and persists.
+- [ ] Carrying capacity and related weight displays use consistent selected units.
+- [ ] Unit conversion does not alter resource quantities, simulation calculations or saved state.
 
 #### Resolution
 - Fixed in build: Pending
