@@ -25,6 +25,7 @@
 | DIM-M1-005 | 2026-12-10 | 20:43 EST | UNKNOWN | Wood crafting byproduct loss | High | OPEN |
 | DIM-M1-006 | 2026-12-10 | 20:47 EST | UNKNOWN | Missing harvesting and crafting tool requirements | Medium | OPEN |
 | DIM-M1-007 | 2026-12-10 | 20:56 EST | UNKNOWN | Cannot place structures on constructed floors | High | OPEN |
+| DIM-M1-008 | 2026-12-10 | 21:00 EST | UNKNOWN | Pinch-to-zoom camera controls | Medium | OPEN |
 
 ## Report template
 
@@ -394,6 +395,53 @@ Investigate whether occupancy is modeled as a single object per tile. Proposed s
 - [ ] Layers can be inspected and removed subject to structural dependencies.
 - [ ] Failed placement does not consume materials.
 - [ ] Construction layers persist across saves and reloads.
+
+#### Resolution
+- Fixed in build: Pending
+- Date resolved: Pending
+- Time resolved: Pending
+- Retest result: Pending
+
+### DIM-M1-008 — Pinch-to-Zoom Camera Controls
+
+- Date reported: 2026-12-10
+- Time reported: 21:00 EST (UTC-05:00; logging time)
+- Build version: UNKNOWN
+- Milestone: 1
+- Testing phase: Alpha
+- Reported by: Alpha tester
+- Platform: Touchscreen mobile (specific platform unverified)
+- Device: UNKNOWN
+- Severity: Medium (provisional)
+- Status: OPEN
+- Classification: Mobile controls / enhancement
+
+#### Description
+Tester requests two-finger pinch and spread gestures to zoom out and into the game world.
+
+#### Steps to Reproduce
+1. Open the game world on a touchscreen.
+2. Attempt to pinch or spread two fingers to change camera zoom.
+
+#### Expected Behavior
+Pinch inward zooms out; spread outward zooms in, without triggering unrelated gameplay actions.
+
+#### Actual Behavior
+Tester requests the feature; current gesture behavior has not been independently verified.
+
+#### Screenshots / Evidence
+Tester narrative.
+
+#### Developer Notes
+Proposed world-camera zoom independent of HUD, bounded zoom range, gesture arbitration, pixel-art clarity and mobile rendering performance. Proposed PC mouse-wheel equivalent for cross-platform parity.
+
+#### Acceptance Criteria
+- [ ] Pinch zooms out and spread zooms in.
+- [ ] Zoom is smooth, responsive and bounded.
+- [ ] Gestures do not trigger unintended movement, gathering or construction.
+- [ ] HUD and menus remain readable and independently scaled.
+- [ ] Portrait and landscape orientations are supported.
+- [ ] Proposed PC mouse-wheel zoom works.
 
 #### Resolution
 - Fixed in build: Pending
