@@ -22,6 +22,7 @@
 | DIM-M1-002 | 2026-12-10 | 20:25 EST | UNKNOWN | Topsoil lost when returned to terrain | High | OPEN |
 | DIM-M1-003 | 2026-12-10 | 20:29 EST | UNKNOWN | Inventory weight measurement units | Low | OPEN |
 | DIM-M1-004 | 2026-12-10 | 20:36 EST | UNKNOWN | Duplicate action notifications | Low | OPEN |
+| DIM-M1-005 | 2026-12-10 | 20:43 EST | UNKNOWN | Wood crafting byproduct loss | High | OPEN |
 
 ## Report template
 
@@ -251,6 +252,52 @@ Investigate duplicate listeners, repeated rendering and multiple event emissions
 - [ ] Rapid consecutive actions do not generate unintended duplicates.
 - [ ] Notifications dismiss after their intended duration.
 - [ ] Underlying actions and resource transactions execute only once per accepted action.
+
+#### Resolution
+- Fixed in build: Pending
+- Date resolved: Pending
+- Time resolved: Pending
+- Retest result: Pending
+
+### DIM-M1-005 — Wood Crafting Byproduct Loss
+
+- Date reported: 2026-12-10
+- Time reported: 20:43 EST (UTC-05:00; logging time)
+- Build version: UNKNOWN
+- Milestone: 1
+- Testing phase: Alpha
+- Reported by: Alpha tester
+- Platform: UNKNOWN
+- Device: UNKNOWN
+- Severity: High (provisional)
+- Status: OPEN
+
+#### Description
+When crafting wood, the remaining sawdust is neither recovered in inventory nor deposited on the ground.
+
+#### Steps to Reproduce
+1. Obtain raw wood and perform a wood crafting recipe.
+2. Inspect inventory and nearby ground for sawdust.
+
+#### Expected Behavior
+Crafting produces finished wood and the appropriate recoverable sawdust quantity. All input mass is accounted for in products, byproducts and explicitly modeled losses.
+
+#### Actual Behavior
+Tester reports sawdust is not recovered in inventory or deposited on the ground.
+
+#### Screenshots / Evidence
+Tester narrative; no screenshot supplied.
+
+#### Developer Notes
+Inspect recipe outputs and atomic inventory/ground transfers. Exact recipe, quantities and root cause remain unverified. Related resource conservation issues: DIM-M1-001 and DIM-M1-002. Proposed overflow handling: deposit excess byproducts on ground or safely reject crafting without consuming inputs.
+
+#### Acceptance Criteria
+- [ ] Wood crafting generates recipe-appropriate sawdust.
+- [ ] Sawdust is recoverable in inventory.
+- [ ] Excess byproducts are deposited on the ground or crafting is safely rejected.
+- [ ] Material inputs and outputs reconcile, including explicitly modeled losses.
+- [ ] Byproducts persist across saves and reloads.
+- [ ] Repeated crafting neither unintentionally destroys nor duplicates resources.
 
 #### Resolution
 - Fixed in build: Pending
