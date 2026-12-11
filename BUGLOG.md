@@ -23,6 +23,7 @@
 | DIM-M1-003 | 2026-12-10 | 20:29 EST | UNKNOWN | Inventory weight measurement units | Low | OPEN |
 | DIM-M1-004 | 2026-12-10 | 20:36 EST | UNKNOWN | Duplicate action notifications | Low | OPEN |
 | DIM-M1-005 | 2026-12-10 | 20:43 EST | UNKNOWN | Wood crafting byproduct loss | High | OPEN |
+| DIM-M1-006 | 2026-12-10 | 20:47 EST | UNKNOWN | Missing harvesting and crafting tool requirements | Medium | OPEN |
 
 ## Report template
 
@@ -298,6 +299,53 @@ Inspect recipe outputs and atomic inventory/ground transfers. Exact recipe, quan
 - [ ] Material inputs and outputs reconcile, including explicitly modeled losses.
 - [ ] Byproducts persist across saves and reloads.
 - [ ] Repeated crafting neither unintentionally destroys nor duplicates resources.
+
+#### Resolution
+- Fixed in build: Pending
+- Date resolved: Pending
+- Time resolved: Pending
+- Retest result: Pending
+
+### DIM-M1-006 — Missing Tool Requirements for Harvesting and Crafting
+
+- Date reported: 2026-12-10
+- Time reported: 20:47 EST (UTC-05:00; logging time)
+- Build version: UNKNOWN
+- Milestone: 1
+- Testing phase: Alpha
+- Reported by: Alpha tester
+- Platform: UNKNOWN
+- Device: UNKNOWN
+- Severity: Medium (provisional)
+- Status: OPEN
+- Scheduling: Deferred until initial alpha testing is complete.
+- Classification: Gameplay progression / enhancement
+
+#### Description
+Characters can harvest resources normally requiring tools and craft materials without appropriate tools. Tester accepts unrestricted actions for initial testing but requests restrictions afterward.
+
+#### Steps to Reproduce
+1. Attempt to harvest a resource normally requiring a tool without possessing that tool.
+2. Attempt crafting without the normally required tools.
+
+#### Expected Behavior
+After initial testing, harvesting and crafting enforce appropriate tool and equipment requirements while allowing reasonable bare-hand activities.
+
+#### Actual Behavior
+Tester reports unrestricted harvesting and crafting without tools.
+
+#### Screenshots / Evidence
+Tester narrative; specific recipes and resources not supplied.
+
+#### Developer Notes
+Do not restrict current alpha testing. Proposed data-driven tool requirements per resource and recipe, primitive tool bootstrap, tool durability and efficiency, clear missing-tool messages, and a developer-only testing bypass. Example tools: shovel for compacted soil, axe for trees, pickaxe for solid rock, saw for lumber, container for water. Exact requirements and progression to be approved.
+
+#### Acceptance Criteria
+- [ ] Appropriate harvesting and crafting tool requirements enforced after initial testing.
+- [ ] Bare-hand activities and primitive tool bootstrap remain possible.
+- [ ] Missing tools produce clear feedback without consuming resources.
+- [ ] Proposed tool durability and efficiency rules are defined and tested.
+- [ ] Proposed developer testing bypass is isolated from normal gameplay.
 
 #### Resolution
 - Fixed in build: Pending
