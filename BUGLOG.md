@@ -7,7 +7,8 @@
 
 ## Reporting rules
 
-- Assign sequential IDs per milestone (DIM-M1-001, DIM-M1-002, etc.).
+- Assign sequential IDs per milestone across BUGLOG.md and FEATURES.md; never reuse IDs.
+- Log defects here and requested improvements in [FEATURES.md](FEATURES.md).
 - Record original reporting date, local time with UTC offset, and exact build version. Use UNKNOWN when unverified; never guess.
 - Severity: Critical, High, Medium, Low.
 - Status: OPEN, CONFIRMED, IN PROGRESS, FIXED, RETESTED, CLOSED, REOPENED.
@@ -18,14 +19,10 @@
 | ID | Date | Time | Build | Summary | Severity | Status |
 |---|---|---|---|---|---|---|
 
-| DIM-M1-001 | 2026-12-10 | 20:12 EST | UNKNOWN | Incomplete water physics and lakebed hydrology | High | OPEN |
 | DIM-M1-002 | 2026-12-10 | 20:25 EST | UNKNOWN | Topsoil lost when returned to terrain | High | OPEN |
-| DIM-M1-003 | 2026-12-10 | 20:29 EST | UNKNOWN | Inventory weight measurement units | Low | OPEN |
 | DIM-M1-004 | 2026-12-10 | 20:36 EST | UNKNOWN | Duplicate action notifications | Low | OPEN |
 | DIM-M1-005 | 2026-12-10 | 20:43 EST | UNKNOWN | Wood crafting byproduct loss | High | OPEN |
-| DIM-M1-006 | 2026-12-10 | 20:47 EST | UNKNOWN | Missing harvesting and crafting tool requirements | Medium | OPEN |
 | DIM-M1-007 | 2026-12-10 | 20:56 EST | UNKNOWN | Cannot place structures on constructed floors | High | OPEN |
-| DIM-M1-008 | 2026-12-10 | 21:00 EST | UNKNOWN | Pinch-to-zoom camera controls | Medium | OPEN |
 
 ## Report template
 
@@ -67,59 +64,17 @@ Copy this template into the reported bugs section for each new defect.
 - Retest result:
 ```
 
+
+## Reclassified reports — 2026-12-11
+
+Original reports preserved in [FEATURES.md](FEATURES.md); no longer counted as open defects. Water hydrology is classified as an enhancement pending verification of original milestone requirements; any independently confirmed water defect should be logged separately.
+
+- DIM-M1-001 — Incomplete Water Physics and Lakebed Hydrology
+- DIM-M1-003 — Inventory Weight Measurement Units
+- DIM-M1-006 — Missing Tool Requirements for Harvesting and Crafting
+- DIM-M1-008 — Pinch-to-Zoom Camera Controls
+
 ## Reported bugs
-
-### DIM-M1-001 — Incomplete Water Physics and Lakebed Hydrology
-
-- Date reported: 2026-12-10
-- Time reported: 20:12 EST (UTC-05:00; logging time)
-- Build version: UNKNOWN
-- Milestone: 1
-- Testing phase: Alpha
-- Reported by: Alpha tester
-- Platform: UNKNOWN
-- Device: UNKNOWN
-- Severity: High (provisional)
-- Status: OPEN
-- Classification: Simulation deficiency / enhancement; milestone scope to be verified.
-
-#### Description
-Removing water from a lake exposes a drained lakebed square, which is an acceptable terrain state, but connected water should refill the depression according to available volume, depth, connected area and environmental conditions. Players should be able to deposit water back into a block.
-
-#### Steps to Reproduce
-1. Locate a lake.
-2. Remove water from a tile within the lake.
-3. Observe the exposed lakebed and surrounding water redistribution.
-4. Attempt to deposit water back into the tile.
-
-#### Expected Behavior
-Connected water redistributes based on hydraulic head, terrain elevation, depth, volume and connected tile count. Water refills an exposed lakebed unless supply is exhausted or a structure obstructs flow. Soil permeability, sediment, saturation and temperature influence infiltration, retention and evaporation/freezing. Rock, concrete and wood structures obstruct or displace water according to geometry and permeability. Added water fills and can overflow tiles.
-
-#### Actual Behavior
-Tester reports an exposed drained lakebed square after removing water. Natural refill and water deposition are requested; exact current behavior and reproduction details beyond the reported observation require verification.
-
-#### Screenshots / Evidence
-Tester narrative; no screenshot supplied.
-
-#### Developer Notes
-Use a bounded, mobile-friendly conservative tile hydrology model; track water sources, sinks and phase changes. Do not require full fluid dynamics. Validate persistence and cross-chunk flow. Scope advanced environmental effects separately if necessary.
-
-#### Acceptance Criteria
-- [ ] Connected water redistributes after removal.
-- [ ] Water volume is conserved except for tracked sources and sinks.
-- [ ] Isolated depleted lakebeds remain dry without a source.
-- [ ] Players can deposit water into tiles; excess flows downhill.
-- [ ] Soil and sediment influence infiltration and retention.
-- [ ] Temperature influences evaporation and freezing.
-- [ ] Constructed barriers restrict flow based on geometry and permeability.
-- [ ] Water state persists across saves and reloads.
-- [ ] Simulation remains performant on mobile.
-
-#### Resolution
-- Fixed in build: Pending
-- Date resolved: Pending
-- Time resolved: Pending
-- Retest result: Pending
 
 ### DIM-M1-002 — Topsoil Lost When Returned to Terrain
 
@@ -170,50 +125,6 @@ Investigate inventory-to-terrain transaction and terrain layer persistence. Use 
 - Time resolved: Pending
 - Retest result: Pending
 
-### DIM-M1-003 — Inventory Weight Measurement Units
-
-- Date reported: 2026-12-10
-- Time reported: 20:29 EST (UTC-05:00; logging time)
-- Build version: UNKNOWN
-- Milestone: 1
-- Testing phase: Alpha
-- Reported by: Alpha tester
-- Platform: UNKNOWN
-- Device: UNKNOWN
-- Severity: Low (provisional)
-- Status: OPEN
-- Classification: UI preference / enhancement
-
-#### Description
-All inventory weights are displayed in kilograms. Tester prefers pounds (lbs).
-
-#### Steps to Reproduce
-1. Open inventory.
-2. Observe resource weight units.
-
-#### Expected Behavior
-Display inventory weights in pounds. Proposed enhancement: default to pounds and offer a metric/imperial setting.
-
-#### Actual Behavior
-Inventory displays kilograms.
-
-#### Screenshots / Evidence
-Tester narrative.
-
-#### Developer Notes
-Recommended: retain canonical kilograms internally and convert for display using 1 kg = approximately 2.20462262 lb. Do not change physical quantities or carrying limits when switching units.
-
-#### Acceptance Criteria
-- [ ] Inventory weights display in pounds by default.
-- [ ] Proposed metric/imperial setting is available and persists.
-- [ ] Carrying capacity and related weight displays use consistent selected units.
-- [ ] Unit conversion does not alter resource quantities, simulation calculations or saved state.
-
-#### Resolution
-- Fixed in build: Pending
-- Date resolved: Pending
-- Time resolved: Pending
-- Retest result: Pending
 
 ### DIM-M1-004 — Duplicate Action Notifications
 
@@ -262,6 +173,7 @@ Investigate duplicate listeners, repeated rendering and multiple event emissions
 - Time resolved: Pending
 - Retest result: Pending
 
+
 ### DIM-M1-005 — Wood Crafting Byproduct Loss
 
 - Date reported: 2026-12-10
@@ -308,52 +220,6 @@ Inspect recipe outputs and atomic inventory/ground transfers. Exact recipe, quan
 - Time resolved: Pending
 - Retest result: Pending
 
-### DIM-M1-006 — Missing Tool Requirements for Harvesting and Crafting
-
-- Date reported: 2026-12-10
-- Time reported: 20:47 EST (UTC-05:00; logging time)
-- Build version: UNKNOWN
-- Milestone: 1
-- Testing phase: Alpha
-- Reported by: Alpha tester
-- Platform: UNKNOWN
-- Device: UNKNOWN
-- Severity: Medium (provisional)
-- Status: OPEN
-- Scheduling: Deferred until initial alpha testing is complete.
-- Classification: Gameplay progression / enhancement
-
-#### Description
-Characters can harvest resources normally requiring tools and craft materials without appropriate tools. Tester accepts unrestricted actions for initial testing but requests restrictions afterward.
-
-#### Steps to Reproduce
-1. Attempt to harvest a resource normally requiring a tool without possessing that tool.
-2. Attempt crafting without the normally required tools.
-
-#### Expected Behavior
-After initial testing, harvesting and crafting enforce appropriate tool and equipment requirements while allowing reasonable bare-hand activities.
-
-#### Actual Behavior
-Tester reports unrestricted harvesting and crafting without tools.
-
-#### Screenshots / Evidence
-Tester narrative; specific recipes and resources not supplied.
-
-#### Developer Notes
-Do not restrict current alpha testing. Proposed data-driven tool requirements per resource and recipe, primitive tool bootstrap, tool durability and efficiency, clear missing-tool messages, and a developer-only testing bypass. Example tools: shovel for compacted soil, axe for trees, pickaxe for solid rock, saw for lumber, container for water. Exact requirements and progression to be approved.
-
-#### Acceptance Criteria
-- [ ] Appropriate harvesting and crafting tool requirements enforced after initial testing.
-- [ ] Bare-hand activities and primitive tool bootstrap remain possible.
-- [ ] Missing tools produce clear feedback without consuming resources.
-- [ ] Proposed tool durability and efficiency rules are defined and tested.
-- [ ] Proposed developer testing bypass is isolated from normal gameplay.
-
-#### Resolution
-- Fixed in build: Pending
-- Date resolved: Pending
-- Time resolved: Pending
-- Retest result: Pending
 
 ### DIM-M1-007 — Cannot Place Structures on Constructed Floors
 
@@ -395,53 +261,6 @@ Investigate whether occupancy is modeled as a single object per tile. Proposed s
 - [ ] Layers can be inspected and removed subject to structural dependencies.
 - [ ] Failed placement does not consume materials.
 - [ ] Construction layers persist across saves and reloads.
-
-#### Resolution
-- Fixed in build: Pending
-- Date resolved: Pending
-- Time resolved: Pending
-- Retest result: Pending
-
-### DIM-M1-008 — Pinch-to-Zoom Camera Controls
-
-- Date reported: 2026-12-10
-- Time reported: 21:00 EST (UTC-05:00; logging time)
-- Build version: UNKNOWN
-- Milestone: 1
-- Testing phase: Alpha
-- Reported by: Alpha tester
-- Platform: Touchscreen mobile (specific platform unverified)
-- Device: UNKNOWN
-- Severity: Medium (provisional)
-- Status: OPEN
-- Classification: Mobile controls / enhancement
-
-#### Description
-Tester requests two-finger pinch and spread gestures to zoom out and into the game world.
-
-#### Steps to Reproduce
-1. Open the game world on a touchscreen.
-2. Attempt to pinch or spread two fingers to change camera zoom.
-
-#### Expected Behavior
-Pinch inward zooms out; spread outward zooms in, without triggering unrelated gameplay actions.
-
-#### Actual Behavior
-Tester requests the feature; current gesture behavior has not been independently verified.
-
-#### Screenshots / Evidence
-Tester narrative.
-
-#### Developer Notes
-Proposed world-camera zoom independent of HUD, bounded zoom range, gesture arbitration, pixel-art clarity and mobile rendering performance. Proposed PC mouse-wheel equivalent for cross-platform parity.
-
-#### Acceptance Criteria
-- [ ] Pinch zooms out and spread zooms in.
-- [ ] Zoom is smooth, responsive and bounded.
-- [ ] Gestures do not trigger unintended movement, gathering or construction.
-- [ ] HUD and menus remain readable and independently scaled.
-- [ ] Portrait and landscape orientations are supported.
-- [ ] Proposed PC mouse-wheel zoom works.
 
 #### Resolution
 - Fixed in build: Pending
