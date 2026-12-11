@@ -21,6 +21,7 @@
 | DIM-M1-001 | 2026-12-10 | 20:12 EST | UNKNOWN | Incomplete water physics and lakebed hydrology | High | OPEN |
 | DIM-M1-002 | 2026-12-10 | 20:25 EST | UNKNOWN | Topsoil lost when returned to terrain | High | OPEN |
 | DIM-M1-003 | 2026-12-10 | 20:29 EST | UNKNOWN | Inventory weight measurement units | Low | OPEN |
+| DIM-M1-004 | 2026-12-10 | 20:36 EST | UNKNOWN | Duplicate action notifications | Low | OPEN |
 
 ## Report template
 
@@ -203,6 +204,53 @@ Recommended: retain canonical kilograms internally and convert for display using
 - [ ] Proposed metric/imperial setting is available and persists.
 - [ ] Carrying capacity and related weight displays use consistent selected units.
 - [ ] Unit conversion does not alter resource quantities, simulation calculations or saved state.
+
+#### Resolution
+- Fixed in build: Pending
+- Date resolved: Pending
+- Time resolved: Pending
+- Retest result: Pending
+
+### DIM-M1-004 — Duplicate Action Notifications
+
+- Date reported: 2026-12-10
+- Time reported: 20:36 EST (UTC-05:00; logging time)
+- Build version: UNKNOWN
+- Milestone: 1
+- Testing phase: Alpha
+- Reported by: Alpha tester
+- Platform: UNKNOWN
+- Device: UNKNOWN
+- Severity: Low (provisional; escalate if actions execute multiple times)
+- Status: OPEN
+
+#### Description
+The notification box at the top of the screen appears multiple times when gathering resources or building, instead of once.
+
+#### Steps to Reproduce
+1. Perform a gathering action.
+2. Observe the top-of-screen notification.
+3. Perform a building action and observe the notification again.
+
+#### Expected Behavior
+Exactly one notification per successful action, with normal dismissal.
+
+#### Actual Behavior
+Tester reports repeated notification popups for gathering and building.
+
+#### Screenshots / Evidence
+Tester narrative; no screenshot supplied.
+
+#### Developer Notes
+Investigate duplicate listeners, repeated rendering and multiple event emissions. Verify action execution and inventory/terrain changes are not duplicated. Root cause unverified.
+
+#### Acceptance Criteria
+- [ ] One notification per successful gathering action.
+- [ ] One notification per successful building action.
+- [ ] Completed actions do not trigger repeated popups.
+- [ ] Rapid consecutive actions do not generate unintended duplicates.
+- [ ] Notifications dismiss after their intended duration.
+- [ ] Underlying actions and resource transactions execute only once per accepted action.
 
 #### Resolution
 - Fixed in build: Pending
